@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio de lectura de ecografías mamarias</title>
+<style>
+:root{--ink:#eef3ea;--mut:#9aa89a;--lime:#d3f58a;--lime2:#b6e866;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+background:radial-gradient(900px 500px at 12% 8%,rgba(120,170,40,.22),transparent 60%),radial-gradient(800px 600px at 92% 88%,rgba(90,140,30,.2),transparent 60%),radial-gradient(600px 400px at 70% 10%,rgba(60,90,30,.18),transparent 60%),#070a07;background-attachment:fixed}
+button{font:inherit;cursor:pointer;color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--lime)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{margin:18px auto 0;max-width:1280px;width:calc(100% - 32px);display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-radius:40px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:1.5px;font-size:14px}
+.logo i{width:22px;height:22px;border-radius:50% 0 50% 0;background:linear-gradient(135deg,var(--lime),#6aa22a);display:inline-block}
+nav span{font-size:12.5px;color:var(--mut)}
+.pill{border:0;border-radius:30px;padding:14px 34px;font-size:16px;font-weight:600;color:#10200a;background:linear-gradient(180deg,var(--lime),var(--lime2));box-shadow:0 0 28px rgba(190,240,100,.35)}
+.pill:hover{filter:brightness(1.07)}
+/* inicio */
+#inicio{max-width:900px;margin:0 auto;padding:6vh 20px 40px;text-align:center}
+#inicio h1{font-size:clamp(34px,6vw,60px);line-height:1.08;margin:0 0 16px;font-weight:600;letter-spacing:-1px}
+#inicio .lead{color:var(--mut);font-size:18px;max-width:600px;margin:0 auto 26px;line-height:1.5}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:36px 0 10px;text-align:left}
+.tres .glass{padding:22px}.tres h3{margin:0 0 8px;font-size:16px}.tres p{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:13px;color:var(--lime)}
+.nota{font-size:12.5px;color:var(--mut)}
+/* app */
+#app{display:none;max-width:1280px;margin:16px auto 0;padding:0 16px 20px;gap:16px;height:calc(100vh - 86px)}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+#vista{flex:1;min-height:0;border-radius:20px;border:1px solid var(--line);background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 60px rgba(120,180,40,.08)}
+#vista img{max-width:100%;max-height:100%;object-fit:contain}
+#tools{display:flex;gap:18px;align-items:center;font-size:13px;color:var(--mut);padding:0 6px}
+#tools input{width:110px;accent-color:var(--lime);vertical-align:middle}
+.lnk{background:none;border:0;color:var(--lime);font-size:13px;text-decoration:underline;padding:0}
+aside{width:340px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.pnl{padding:20px}.pnl h4{margin:0 0 8px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut)}
+#cont{font-size:24px;font-weight:600}
+#barra{height:5px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:12px}
+#prog{height:100%;width:0;background:linear-gradient(90deg,var(--lime2),var(--lime));border-radius:3px;box-shadow:0 0 12px rgba(190,240,100,.6);transition:width .25s}
+.cat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:10px;padding:17px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);font-size:18px;font-weight:600;transition:.15s}
+.cat:hover{border-color:var(--lime);background:rgba(190,240,100,.09);box-shadow:0 0 20px rgba(190,240,100,.12)}
+.cat.sel{border-color:var(--lime);background:rgba(190,240,100,.14)}
+.cat i{font-style:normal;font-size:13px;min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--lime);background:rgba(255,255,255,.05)}
+details summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--lime)}
+.lbl{font-size:12.5px;color:var(--mut);margin-top:12px}.grp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{padding:6px 13px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04);font-size:13.5px}
+.chip.sel{background:var(--lime);color:#10200a;border-color:var(--lime);font-weight:600}
+.nav2{display:flex;gap:8px}.nav2 button{flex:1;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);font-size:13.5px}
+.nav2 button:hover{border-color:var(--lime)}
+@media(max-width:900px){#app{flex-direction:column;height:auto}#vista{height:58vh;flex:none}aside{width:100%}}
+</style></head><body>
+<nav class="glass"><div class="logo"><i></i>ESTUDIO DE LECTURA</div><span>Proyecto de Graduación · Ingeniería Biomédica · FACET-UNT</span></nav>
+
+<div id="inicio">
+<h1>Lectura de ecografías<br>mamarias <span class="serif">a ciegas</span></h1>
+<p class="lead">Se mostrará una imagen por vez. Indique si le parece normal, benigna o maligna. Aproximadamente 30 a 45 minutos.</p>
+<button class="pill" id="comenzar">Comenzar lectura &rarr;</button>
+<p class="nota" style="margin-top:14px">Puede pausar en cualquier momento: sus respuestas se guardan.</p>
+<div class="tres">
+<div class="glass"><h3>Qué se le pide</h3><p>Clasificar cada imagen como Normal, Benigno o Maligno, solo según lo que observa en ella. No hay datos clínicos, otras proyecciones ni Doppler.</p></div>
+<div class="glass"><h3>Opcional</h3><p>Puede indicar la categoría BI-RADS y su grado de seguridad en cada imagen. Si no desea hacerlo, puede omitirlo.</p></div>
+<div class="glass"><h3>Atajos</h3><p><kbd>1</kbd> Normal · <kbd>2</kbd> Benigno · <kbd>3</kbd> Maligno<br><kbd>←</kbd> volver a la anterior. Puede ajustar brillo y contraste.</p></div>
+</div></div>
+
+<div id="app">
+<div id="main"><div id="vista"><img id="img" alt="Ecografía"></div>
+<div id="tools"><span>Brillo <input type="range" id="br" min="50" max="170" value="100"></span>
+<span>Contraste <input type="range" id="ct" min="50" max="200" value="100"></span>
+<button class="lnk" id="reset">Restablecer</button></div></div>
+<aside>
+<div class="glass pnl"><h4>Progreso</h4><div id="cont"></div><div id="barra"><div id="prog"></div></div></div>
+<div class="glass pnl"><h4>Clasificación de la imagen</h4>
+<button class="cat" data-c="normal"><i>1</i>Normal</button>
+<button class="cat" data-c="benigno"><i>2</i>Benigno</button>
+<button class="cat" data-c="maligno"><i>3</i>Maligno</button></div>
+<div class="glass pnl"><details><summary>Información adicional (opcional)</summary>
+<div class="lbl">Categoría BI-RADS</div><div class="grp" id="gb"></div>
+<div class="lbl">Grado de seguridad</div><div class="grp" id="gs"></div></details></div>
+<div class="nav2"><button id="atras">← Anterior</button><button id="desc">Descargar copia</button></div>
+<p class="nota">Sus respuestas se guardan automáticamente.</p>
+</aside></div>
+
+<script>
+const IMAGENES=["L001.jpg", "L002.jpg", "L003.jpg", "L004.jpg", "L005.jpg", "L006.jpg", "L007.jpg", "L008.jpg", "L009.jpg", "L010.jpg", "L011.jpg", "L012.jpg", "L013.jpg", "L014.jpg", "L015.jpg", "L016.jpg", "L017.jpg", "L018.jpg", "L019.jpg", "L020.jpg", "L021.jpg", "L022.jpg", "L023.jpg", "L024.jpg", "L025.jpg", "L026.jpg", "L027.jpg", "L028.jpg", "L029.jpg", "L030.jpg", "L031.jpg", "L032.jpg", "L033.jpg", "L034.jpg", "L035.jpg", "L036.jpg", "L037.jpg", "L038.jpg", "L039.jpg", "L040.jpg", "L041.jpg", "L042.jpg", "L043.jpg", "L044.jpg", "L045.jpg", "L046.jpg", "L047.jpg", "L048.jpg", "L049.jpg", "L050.jpg", "L051.jpg", "L052.jpg", "L053.jpg", "L054.jpg", "L055.jpg", "L056.jpg", "L057.jpg", "L058.jpg", "L059.jpg", "L060.jpg", "L061.jpg", "L062.jpg", "L063.jpg", "L064.jpg", "L065.jpg", "L066.jpg", "L067.jpg", "L068.jpg", "L069.jpg", "L070.jpg", "L071.jpg", "L072.jpg", "L073.jpg", "L074.jpg", "L075.jpg", "L076.jpg", "L077.jpg", "L078.jpg", "L079.jpg", "L080.jpg", "L081.jpg", "L082.jpg", "L083.jpg", "L084.jpg", "L085.jpg", "L086.jpg", "L087.jpg", "L088.jpg", "L089.jpg", "L090.jpg", "L091.jpg", "L092.jpg", "L093.jpg", "L094.jpg", "L095.jpg", "L096.jpg", "L097.jpg", "L098.jpg", "L099.jpg", "L100.jpg", "L101.jpg", "L102.jpg"];
+// Configuración del envío automático (Formulario de Google). Dejar vacío para solo guardar local.
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdGv6d9mWwnc1SwZjZWw5L8P02CZu1-G5FYgmJtrgVgcgOMuw/formResponse";
+const FORM_ENTRY="entry.281905524";
+let orden=[],i=0,resp={},t0=0,bi="",se="",enviadas={},fallos=0;
+const $=id=>document.getElementById(id),KEY="lector_ecografias_v2";
+["1","2","3","4A","4B","4C","5"].forEach(v=>$("gb").insertAdjacentHTML("beforeend",`<button class="chip b" data-b="${v}">${v}</button>`));
+["baja","media","alta"].forEach(v=>$("gs").insertAdjacentHTML("beforeend",`<button class="chip s" data-s="${v}">${v[0].toUpperCase()+v.slice(1)}</button>`));
+const idDe=p=>p.replace(/^.*\//,"").replace(/\.[^.]+$/,"");
+function barajar(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify({orden,resp,enviadas}))}catch(e){}}
+$("comenzar").onclick=()=>{
+  let g=null;try{g=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(g&&g.orden&&g.orden.length===IMAGENES.length&&Object.keys(g.resp).length&&confirm("Hay "+Object.keys(g.resp).length+" respuestas guardadas. ¿Continuar donde quedó?\n(Cancelar = empezar de nuevo)")){
+    orden=g.orden;resp=g.resp;enviadas=g.enviadas||{};i=Object.keys(resp).length;
+  }else{orden=barajar(IMAGENES);resp={};enviadas={};i=0;}
+  $("inicio").style.display="none";$("app").style.display="flex";mostrar();};
+function marcar(){
+  document.querySelectorAll(".b").forEach(b=>b.classList.toggle("sel",b.dataset.b===bi));
+  document.querySelectorAll(".s").forEach(b=>b.classList.toggle("sel",b.dataset.s===se));}
+function mostrar(){
+  if(i>=orden.length){fin();return}
+  $("img").src=orden[i];
+  $("cont").textContent="Imagen "+(i+1)+" de "+orden.length;
+  $("prog").style.width=(100*i/orden.length)+"%";
+  const r=resp[orden[i]];bi=r?r.birads:"";se=r?r.seguridad:"";marcar();
+  document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("sel",!!r&&b.dataset.c===r.categoria));
+  t0=Date.now();}
+function linea(k){const r=resp[k];return [idDe(k),r.categoria,r.birads,r.seguridad,r.orden,r.seg].join(",")}
+function enviar(k){
+  if(!FORM_URL||!FORM_ENTRY)return Promise.resolve();
+  const l=linea(k);if(enviadas[k]===l)return Promise.resolve();
+  const body=new URLSearchParams();body.append(FORM_ENTRY,l);
+  return fetch(FORM_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body})
+    .then(()=>{enviadas[k]=l;guardar()}).catch(()=>{fallos++});}
+function elegir(c){
+  const k=orden[i];
+  resp[k]={categoria:c,birads:bi,seguridad:se,orden:i+1,seg:Math.round((Date.now()-t0)/1000)};
+  guardar();enviar(k);i++;mostrar();}
+document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>elegir(b.dataset.c));
+document.querySelectorAll(".b").forEach(b=>b.onclick=()=>{bi=bi===b.dataset.b?"":b.dataset.b;marcar()});
+document.querySelectorAll(".s").forEach(b=>b.onclick=()=>{se=se===b.dataset.s?"":b.dataset.s;marcar()});
+$("atras").onclick=()=>{if(i>0){i--;mostrar()}};
+function filtro(){$("img").style.filter=`brightness(${$("br").value}%) contrast(${$("ct").value}%)`}
+$("br").oninput=$("ct").oninput=filtro;
+$("reset").onclick=()=>{$("br").value=100;$("ct").value=100;filtro()};
+document.onkeydown=e=>{if($("app").style.display!=="flex"||i>=orden.length)return;
+  if(e.key==="1")elegir("normal");else if(e.key==="2")elegir("benigno");else if(e.key==="3")elegir("maligno");
+  else if(e.key==="ArrowLeft")$("atras").click();};
+function csv(){const l=["id,categoria,birads,confianza,orden_mostrado,segundos"];
+  for(const k of orden){if(resp[k])l.push(linea(k))}return l.join("\n");}
+function descargar(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));a.download="respuestas_medico.csv";a.click();}
+$("desc").onclick=descargar;
+async function fin(){
+  $("prog").style.width="100%";$("cont").textContent="Completado";$("tools").style.display="none";
+  $("vista").innerHTML="<div style='text-align:center;padding:30px'><h2 style='font-size:34px;font-weight:600;margin:0 0 10px'>Lectura <span class=serif>finalizada</span></h2><p style='color:#9aa89a' id='fmsg'>Enviando sus respuestas…</p></div>";
+  fallos=0;for(const k of orden){if(resp[k])await enviar(k)}
+  const ok=FORM_URL&&FORM_ENTRY&&fallos===0&&orden.every(k=>!resp[k]||enviadas[k]===linea(k));
+  $("fmsg").innerHTML=ok?"Sus respuestas fueron enviadas. <b>¡Muchas gracias!</b><br>También puede descargar una copia.<br><br><button class='pill' onclick='descargar()'>Descargar copia</button>"
+   :"Muchas gracias. Se descargó el archivo <b>respuestas_medico.csv</b>: por favor envíeselo a la autora.<br><br><button class='pill' onclick='descargar()'>Descargar de nuevo</button>";
+  if(!ok)descargar();}
+</script></body></html>
